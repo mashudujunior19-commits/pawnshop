@@ -1,742 +1,719 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Midrand Diamond & Gold | Pawn Your Car & Drive | Professional Asset Finance</title>
-  <!-- Google Fonts + Clean Modern Reset -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Midrand Diamond & Gold Dealer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#F6F1E8;
+    --card:#FFFFFF;
+    --gold:#C89D2D;
+    --gold-dark:#A97D18;
+    --text:#111111;
+    --muted:#555555;
+    --border:#E8E1D5;
+    --shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+
+.container{
+    width:100%;
+    max-width:1250px;
+    margin:auto;
+    padding:0 24px;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-img{
+    width:58px;
+    height:58px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.logo h1{
+    font-size:2rem;
+    font-weight:800;
+    color:var(--gold);
+    line-height:1;
+}
+
+.logo span{
+    font-size:0.8rem;
+    color:#666;
+    letter-spacing:1px;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#111;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+.btn-outline{
+    padding:14px 28px;
+    border-radius:50px;
+    border:1.5px solid var(--gold);
+    background:transparent;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-outline:hover{
+    background:var(--gold);
+    color:white;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    padding:70px 0;
+}
+
+.hero-badge{
+    display:inline-block;
+    background:#EFE7D7;
+    color:#6B5A2D;
+    padding:10px 18px;
+    border-radius:40px;
+    font-size:0.9rem;
+    margin-bottom:28px;
+}
+
+.hero-content h1{
+    font-size:5rem;
+    line-height:1;
+    font-weight:800;
+    margin-bottom:28px;
+}
+
+.hero-highlight{
+    color:var(--gold);
+    border-bottom:4px dashed #D7B35A;
+}
+
+.hero-content p{
+    color:#555;
+    font-size:1.15rem;
+    max-width:550px;
+    margin-bottom:32px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.btn-primary{
+    background:var(--gold);
+    color:white;
+    border:none;
+    padding:18px 34px;
+    border-radius:50px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-primary:hover{
+    background:var(--gold-dark);
+    transform:translateY(-2px);
+}
+
+.btn-secondary{
+    border:1px solid #222;
+    background:transparent;
+    padding:18px 32px;
+    border-radius:50px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ================= HERO IMAGE ================= */
+
+.hero-image{
+    background:#F3E8D4;
+    border-radius:40px;
+    padding:40px;
+    text-align:center;
+}
+
+.hero-img{
+    width:100%;
+    border-radius:24px;
+    max-height:380px;
+    object-fit:cover;
+}
+
+/* ================= SECTION TITLES ================= */
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.section-sub{
+    text-align:center;
+    color:#666;
+    max-width:700px;
+    margin:auto;
+    margin-bottom:60px;
+}
+
+/* ================= SERVICES ================= */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-bottom:80px;
+}
+
+.service-card{
+    background:white;
+    border-radius:34px;
+    padding:40px 28px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-6px);
+}
+
+.service-img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+.service-card h3{
+    font-size:1.4rem;
+    margin-bottom:14px;
+}
+
+.service-card p{
+    color:#666;
+}
+
+/* ================= HOW IT WORKS ================= */
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin:60px 0 90px;
+}
+
+.step{
+    background:white;
+    border-radius:34px;
+    padding:45px 28px;
+    text-align:center;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.step-number{
+    width:70px;
+    height:70px;
+    background:#F5EAD2;
+    color:var(--gold);
+    margin:auto;
+    margin-bottom:24px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.6rem;
+    font-weight:800;
+}
+
+.step h4{
+    font-size:1.5rem;
+    margin-bottom:14px;
+}
+
+.step p{
+    color:#666;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    margin:80px 0;
+    align-items:start;
+}
+
+.contact-info h3{
+    font-size:2.3rem;
+    margin-bottom:24px;
+}
+
+.contact-detail{
+    margin-bottom:22px;
+    color:#444;
+    font-size:1rem;
+}
+
+.contact-form{
+    background:white;
+    padding:40px;
+    border-radius:36px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+}
+
+.contact-form h3{
+    margin-bottom:24px;
+    font-size:1.8rem;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:18px;
+    border-radius:18px;
+    border:1px solid #DDD;
+    font-family:inherit;
+    background:#FAFAFA;
+}
+
+textarea{
+    resize:none;
+}
+
+.btn-submit{
+    width:100%;
+    background:var(--gold);
+    border:none;
+    color:white;
+    padding:18px;
+    border-radius:50px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-submit:hover{
+    background:var(--gold-dark);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#111;
+    color:white;
+    padding:60px 0 30px;
+    margin-top:60px;
+}
+
+.footer-inner{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+}
+
+.footer-inner h3,
+.footer-inner h4{
+    color:var(--gold);
+    margin-bottom:16px;
+}
+
+.footer-inner p,
+.footer-inner a{
+    color:#CCC;
+    text-decoration:none;
+    margin-bottom:10px;
+    display:block;
+}
+
+.footer-copyright{
+    text-align:center;
+    margin-top:50px;
+    color:#888;
+    font-size:0.9rem;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+    .hero,
+    .contact-row{
+        grid-template-columns:1fr;
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #F5F7FC;
-      color: #1A2C3E;
-      scroll-behavior: smooth;
-      line-height: 1.5;
+    .hero-content h1{
+        font-size:3.5rem;
     }
 
-    /* refined professional palette: deep navy, cool grey, gold accents */
-    :root {
-      --primary-dark: #0B2B40;
-      --primary-navy: #1A3A4A;
-      --accent-gold: #CBA258;
-      --accent-gold-dark: #B0853A;
-      --accent-gold-light: #E5C38B;
-      --gray-bg: #F8FAFE;
-      --card-white: #FFFFFF;
-      --text-dark: #1E2F3E;
-      --text-muted: #4A5B6B;
-      --border-light: #E9EDF2;
-      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+    .navbar{
+        flex-direction:column;
+        gap:20px;
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 32px;
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
     }
 
-    /* header nav */
-    .navbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0 20px;
-      border-bottom: 1px solid var(--border-light);
-      background: var(--card-white);
+    .section-title{
+        font-size:2.3rem;
     }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo-img {
-      width: 50px;
-      height: 50px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: #F5EFE2;
-      padding: 6px;
-    }
-    .logo h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: var(--primary-navy);
-    }
-    .logo span {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--accent-gold-dark);
-      display: block;
-      letter-spacing: 0.3px;
-    }
+}
 
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-weight: 500;
-      color: var(--text-dark);
-      transition: color 0.2s;
-      font-size: 0.95rem;
-    }
-    .nav-links a:hover {
-      color: var(--accent-gold);
-    }
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid var(--accent-gold);
-      padding: 8px 24px;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--primary-navy);
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-    .btn-outline:hover {
-      background: var(--accent-gold-light);
-      border-color: var(--accent-gold-dark);
-    }
-
-    /* hero section */
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      padding: 56px 0 48px;
-      gap: 48px;
-    }
-    .hero-content {
-      flex: 1;
-    }
-    .hero-badge {
-      background: #EFF3F8;
-      display: inline-block;
-      padding: 6px 18px;
-      border-radius: 40px;
-      font-weight: 500;
-      font-size: 0.75rem;
-      color: var(--primary-navy);
-      margin-bottom: 24px;
-      letter-spacing: 0.3px;
-    }
-    .hero-content h1 {
-      font-size: 3.2rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 20px;
-      color: var(--primary-dark);
-    }
-    .hero-highlight {
-      color: var(--accent-gold-dark);
-      border-bottom: 2px solid var(--accent-gold);
-      display: inline-block;
-    }
-    .hero-content p {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      max-width: 540px;
-    }
-    .hero-buttons {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--primary-navy);
-      border: none;
-      padding: 14px 32px;
-      border-radius: 48px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: white;
-      cursor: pointer;
-      transition: 0.25s;
-      box-shadow: 0 4px 10px rgba(26,58,74,0.15);
-    }
-    .btn-primary:hover {
-      background: #0D2E3F;
-      transform: translateY(-2px);
-    }
-    .btn-secondary {
-      background: transparent;
-      border: 1.5px solid var(--primary-navy);
-      padding: 12px 28px;
-      border-radius: 48px;
-      font-weight: 600;
-      color: var(--primary-navy);
-    }
-    .hero-image {
-      flex: 1;
-      background: var(--card-white);
-      border-radius: 32px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-light);
-    }
-    .hero-img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 24px;
-    }
-
-    /* section titles */
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--primary-dark);
-      letter-spacing: -0.3px;
-    }
-    .section-sub {
-      text-align: center;
-      color: var(--text-muted);
-      max-width: 660px;
-      margin: 0 auto 56px auto;
-      font-size: 1rem;
-    }
-
-    /* services grid with images */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 32px;
-      margin: 48px 0 64px;
-    }
-    .service-card {
-      background: var(--card-white);
-      border-radius: 28px;
-      padding: 28px 20px;
-      text-align: center;
-      transition: all 0.25s ease;
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-sm);
-    }
-    .service-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-gold-light);
-      box-shadow: var(--shadow-md);
-    }
-    .service-img {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 18px;
-      border: 2px solid var(--accent-gold-light);
-    }
-    .service-card h3 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--primary-navy);
-    }
-    .service-card p {
-      color: var(--text-muted);
-      line-height: 1.5;
-      font-size: 0.95rem;
-    }
-
-    /* gallery / showcase section */
-    .gallery-section {
-      margin: 64px 0 40px;
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 24px;
-      margin-top: 32px;
-    }
-    .gallery-item {
-      border-radius: 24px;
-      overflow: hidden;
-      height: 180px;
-      background: #f0f2f5;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s;
-    }
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s;
-    }
-    .gallery-item:hover img {
-      transform: scale(1.03);
-    }
-
-    /* featured pawning while driving section */
-    .drive-feature {
-      background: linear-gradient(115deg, #1A2C3A 0%, #1E3A48 100%);
-      border-radius: 40px;
-      padding: 52px 48px;
-      margin: 64px 0;
-      color: white;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 48px;
-    }
-    .drive-text {
-      flex: 2;
-    }
-    .drive-text h2 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: -0.3px;
-    }
-    .drive-text h2 span {
-      color: var(--accent-gold);
-    }
-    .drive-text p {
-      font-size: 1rem;
-      opacity: 0.9;
-      max-width: 90%;
-      margin-bottom: 28px;
-      line-height: 1.5;
-    }
-    .drive-badge {
-      background: rgba(203, 162, 88, 0.18);
-      display: inline-block;
-      padding: 6px 18px;
-      border-radius: 60px;
-      font-weight: 500;
-      font-size: 0.8rem;
-      margin-bottom: 20px;
-      backdrop-filter: blur(2px);
-      color: #F5DEB3;
-    }
-    .drive-image {
-      flex: 1;
-      background: rgba(255,255,245,0.05);
-      border-radius: 32px;
-      padding: 20px;
-      text-align: center;
-      backdrop-filter: blur(2px);
-      border: 1px solid rgba(203,162,88,0.3);
-    }
-    .drive-img {
-      width: 100%;
-      max-height: 160px;
-      object-fit: cover;
-      border-radius: 24px;
-    }
-
-    /* how it works steps */
-    .steps {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 32px;
-      margin: 40px 0 70px;
-    }
-    .step {
-      background: var(--card-white);
-      border-radius: 32px;
-      padding: 28px 20px;
-      text-align: center;
-      flex: 1;
-      min-width: 200px;
-      border: 1px solid var(--border-light);
-      transition: all 0.2s;
-    }
-    .step-number {
-      width: 48px;
-      height: 48px;
-      background: var(--primary-navy);
-      color: white;
-      font-weight: 700;
-      font-size: 1.4rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 60px;
-      margin-bottom: 20px;
-    }
-    .step h4 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-      color: var(--primary-dark);
-    }
-    .step p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* contact row */
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 48px;
-      margin: 64px 0 80px;
-      background: var(--card-white);
-      border-radius: 48px;
-      padding: 48px 44px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-light);
-    }
-    .contact-info {
-      flex: 1;
-    }
-    .contact-info h3 {
-      font-size: 1.7rem;
-      margin-bottom: 24px;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-    .contact-detail {
-      margin: 22px 0;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.98rem;
-      color: var(--text-dark);
-    }
-    .contact-note {
-      margin-top: 28px;
-      border-top: 1px solid #E2E9F0;
-      padding-top: 20px;
-    }
-    .contact-form {
-      flex: 1;
-    }
-    .form-group {
-      margin-bottom: 20px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 28px;
-      border: 1px solid #DCE3EC;
-      background: #FFFFFF;
-      font-family: inherit;
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 3px rgba(203,162,88,0.2);
-    }
-    .btn-submit {
-      background: var(--primary-navy);
-      color: white;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 48px;
-      font-weight: 600;
-      width: 100%;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn-submit:hover {
-      background: #0F3142;
-    }
-
-    /* footer */
-    footer {
-      background: #11212E;
-      color: #CDDFE6;
-      padding: 48px 0 32px;
-      border-radius: 32px 32px 0 0;
-      margin-top: 32px;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 40px;
-    }
-    .footer-inner a {
-      color: #DDCFB0;
-      text-decoration: none;
-    }
-    .footer-copyright {
-      text-align: center;
-      margin-top: 48px;
-      font-size: 0.8rem;
-      opacity: 0.7;
-    }
-
-    @media (max-width: 780px) {
-      .container {
-        padding: 0 20px;
-      }
-      .navbar {
-        flex-direction: column;
-        gap: 18px;
-      }
-      .hero-content h1 {
-        font-size: 2.2rem;
-      }
-      .drive-text p {
-        max-width: 100%;
-      }
-      .contact-row {
-        padding: 32px 24px;
-      }
-      .gallery-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      }
-    }
   </style>
 </head>
+
 <body>
+
+<div class="container">
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      <img src="logo.jpeg" class="logo-img">
+
+      <div>
+        <h1>MIDRAND DEALER</h1>
+        <span>diamond • gold • auto pawn</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="btn-outline">
+      Pawn car & drive
+    </button>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        🔑 Keep driving, get cash today
+      </div>
+
+      <h1>
+        Pawn your car & still
+        <span class="hero-highlight">drive it</span><br>
+        Gold & Diamond expertise
+      </h1>
+
+      <p>
+        Midrand's trusted diamond, gold & auto pawn specialists.
+        Get instant cash while keeping your vehicle —
+        no repossession, no hidden fees.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-primary">
+          Get free quote
+        </button>
+
+        <button class="btn-secondary">
+          Learn more
+        </button>
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+      <img src="logo.jpeg" class="hero-img">
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <h2 class="section-title">
+      Premium Pawn Services
+    </h2>
+
+    <p class="section-sub">
+      Fast approvals, professional valuations and confidential service.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <img src="diamonds.jpg" class="service-img">
+
+        <h3>Diamond Loans</h3>
+
+        <p>
+          Certified diamond evaluations with same-day payouts.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="gold.jpeg" class="service-img">
+
+        <h3>Gold & Krugerrands</h3>
+
+        <p>
+          We buy and pawn gold bars, jewellery and coins.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="cars.jpg" class="service-img">
+
+        <h3>Pawn Your Car</h3>
+
+        <p>
+          Keep driving your vehicle while using it for finance.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOW IT WORKS -->
+
+  <section id="how">
+
+    <h2 class="section-title">
+      How it works — in 3 steps
+    </h2>
+
+    <p class="section-sub">
+      Quick, easy and secure.
+    </p>
+
+    <div class="steps">
+
+      <div class="step">
+
+        <div class="step-number">1</div>
+
+        <h4>Apply online</h4>
+
+        <p>
+          Tell us about your car, gold or diamond items.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">2</div>
+
+        <h4>Drive-in evaluation</h4>
+
+        <p>
+          Visit our Midrand branch for inspection and valuation.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">3</div>
+
+        <h4>Get cash & drive off</h4>
+
+        <p>
+          Receive funds and continue driving your vehicle.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="contact-row">
+
+      <div class="contact-info">
+
+        <h3>Request a free valuation</h3>
+
+        <div class="contact-detail">
+          📍 Midrand, Johannesburg
+        </div>
+
+        <div class="contact-detail">
+          📞 +27 11 234 5678
+        </div>
+
+        <div class="contact-detail">
+          ✉️ pawn@midranddealer.co.za
+        </div>
+
+        <div class="contact-detail">
+          ⏰ Mon-Fri: 9am - 5pm
+        </div>
+
+      </div>
+
+      <div class="contact-form">
+
+        <h3>Get instant ballpark offer</h3>
+
+        <div class="form-group">
+          <input type="text" placeholder="Full name">
+        </div>
+
+        <div class="form-group">
+          <input type="text" placeholder="Phone number">
+        </div>
+
+        <div class="form-group">
+          <select>
+            <option>🚗 Car (keep driving)</option>
+            <option>💎 Diamonds</option>
+            <option>🪙 Gold</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <textarea rows="4" placeholder="Describe your item or car"></textarea>
+        </div>
+
+        <button class="btn-submit">
+          Request quote
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
   <div class="container">
-    <!-- Navigation with logo image -->
-    <nav class="navbar">
-      <div class="logo">
-        <!-- Logo image (use your uploaded logo file name) -->
-        <img src="logo.jpeg" alt="MDG Dealer Logo" class="logo-img" onerror="this.style.display='none'">
-        <div>
-          <h1>MDG Dealer</h1>
-          <span>Midrand Diamond & Gold</span>
-        </div>
-      </div>
-      <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#howitworks">How it works</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request quote</button>
-    </nav>
 
-    <!-- Hero with relevant image (car showcase) -->
-    <div class="hero">
-      <div class="hero-content">
-        <div class="hero-badge">✦ Trusted pawnbroker in Midrand ✦</div>
-        <h1>Pawn Your  cars and still drive them   <span class="hero-highlight"> Pawn</span><br>Your Gold and Diamonds </h1>
-        <p>Pawn your luxury assets or vehicle — get same-day funding while you continue using your car. Zero disruption, complete discretion, and market-aligned rates.</p>
-        <div class="hero-buttons">
-          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Pawn your car →</button>
-          <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Asset valuation</button>
-        </div>
+    <div class="footer-inner">
+
+      <div>
+        <h3>Midrand Dealer</h3>
+
+        <p>
+          Diamond, gold & vehicle pawn specialists.
+        </p>
       </div>
-      <div class="hero-image">
-        <img src="logo.jpeg" alt="Luxury car pawning" class="hero-img" onerror="this.src='https://placehold.co/400x240?text=Car+Image'">
+
+      <div>
+        <h4>Quick Links</h4>
+
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
       </div>
+
+      <div>
+        <h4>Pawn & Drive</h4>
+
+        <p>✔ Keep your vehicle</p>
+        <p>✔ Same day payouts</p>
+        <p>✔ Confidential service</p>
+      </div>
+
     </div>
 
-    <!-- Services section with relevant images (diamonds, gold, jewellery, cars) -->
-    <div id="services">
-      <h2 class="section-title">Premium asset solutions</h2>
-      <div class="section-sub">Based in Midrand, we provide transparent valuations and flexible pawn terms.</div>
-      <div class="services-grid">
-        <div class="service-card">
-          <img src="diamonds.jpg" alt="Diamonds" class="service-img" onerror="this.src='https://placehold.co/80x80?text=Diamond'">
-          <h3>Certified diamonds</h3>
-          <p>Loose stones, branded jewellery, heirlooms — professional assessments and transparent offers.</p>
-        </div>
-        <div class="service-card">
-          <img src="gold.jpeg" alt="Gold bullion" class="service-img" onerror="this.src='https://placehold.co/80x80?text=Gold'">
-          <h3>Gold & bullion</h3>
-          <p>Krugerrands, gold bars, scrap gold, and coins. Competitive rates tied to market indicators.</p>
-        </div>
-        <div class="service-card">
-          <img src="cars.jpg" alt="Pawn your car" class="service-img" onerror="this.src='https://placehold.co/80x80?text=Car'">
-          <h3> & drive™</h3>
-          <p>Pawn your vehicle, retain full use. No towing, no storage fees — flexible repayment terms.</p>
-        </div>
-        <div class="service-card">
-          <img src="jewellery.jpeg" alt="Fine jewellery" class="service-img" onerror="this.src='https://placehold.co/80x80?text=Jewellery'">
-          <h3>Luxury jewellery</h3>
-          <p>Watches, necklaces, and rare pieces — certified evaluation and immediate cash offers.</p>
-        </div>
-      </div>
+    <div class="footer-copyright">
+      © 2025 Midrand Diamond & Gold Dealer
     </div>
 
-    <!-- Image Gallery Section: diamonds, gold, jewellery, cars variants -->
-    <div id="gallery" class="gallery-section">
-      <h2 class="section-title">Our showcase</h2>
-      <div class="section-sub">High-value assets we specialize in — from certified diamonds to premium vehicles.</div>
-      <div class="gallery-grid">
-        <div class="gallery-item"><img src="diamonds1.jpeg" alt="Diamond collection" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="diamonds2.jpeg" alt="Diamonds" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="diamonds3.jpeg" alt="Diamonds" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="gold2.jpeg" alt="Gold bars" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="gold3.jpeg" alt="Gold coins" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="jewellary.webp" alt="Jewellery" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="jewellery.jpeg" alt="Fine jewellery" onerror="this.style.display='none'"></div>
-        <div class="gallery-item"><img src="cars.jpg" alt="Luxury car" onerror="this.style.display='none'"></div>
-      </div>
-    </div>
-
-    <!-- Unique proposition: pawn car still drive -->
-    <div class="drive-feature">
-      <div class="drive-text">
-        <div class="drive-badge">🚘 Pawn & Drive™ exclusive</div>
-        <h2>Pawn your car & <span>still drive it daily</span></h2>
-        <p>Traditional pawnshops often keep your car in storage. We offer a smarter approach: you leave the vehicle title and signed agreement with us, we provide instant cash, and you keep your keys. Continue your daily commute, errands, and business travel. Repay principal plus interest at any time and retrieve your documents. Complete confidentiality and no hidden mileage restrictions.</p>
-        <button class="btn-primary" style="background:#CBA258; color:#1A2C3E; box-shadow:none;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Check vehicle eligibility →</button>
-      </div>
-      <div class="drive-image">
-        <img src="cars.jpeg" alt="Drive your car while pawned" class="drive-img" onerror="this.src='https://placehold.co/200x150?text=Keep+Driving'">
-        <p style="margin-top: 14px; font-size: 0.75rem; font-weight: 500;">✔️ Keep possession  ✔️ Only collateral papers</p>
-      </div>
-    </div>
-
-    <!-- How it works -->
-    <div id="howitworks">
-      <h2 class="section-title">Clear, structured process</h2>
-      <div class="section-sub">From valuation to funding — straightforward steps.</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h4>Consultation</h4>
-          <p>Visit our Midrand office or request a virtual quote. Bring your diamonds, gold or car registration documents.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h4>Evaluation</h4>
-          <p>Our specialist team assesses market value and equity. Transparent, no hidden fees.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h4>Funds & Drive</h4>
-          <p>Receive cash via EFT or cash, sign pawn agreement — and for cars, you keep driving yours.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- contact + form (professional, no false claims) -->
-    <div id="contact">
-      <div class="contact-row">
-        <div class="contact-info">
-          <h3>📋 Pawn enquiry</h3>
-          <p>Our Midrand-based team responds promptly. Walk-ins welcome, or schedule a private consultation.</p>
-          <div class="contact-detail">📍 Midrand, Johannesburg area</div>
-          <div class="contact-detail">📞 Contact number available upon request</div>
-          <div class="contact-detail">✉️ Enquire via the form or visit us</div>
-          <div class="contact-detail">⏱ Office hours: Monday–Friday (by appointment or walk-in)</div>
-          <div class="contact-note">
-            <p style="font-weight:500;">✨ Confidential and professional service</p>
-            <p style="font-size:0.85rem; color:#4A5B6B;">Licensed pawnbroker — transparent terms</p>
-          </div>
-        </div>
-        <div class="contact-form">
-          <h3>Request a quote</h3>
-          <form id="inquiryForm" action="#" method="post">
-            <div class="form-group">
-              <input type="text" placeholder="Full name *" id="fullName" required>
-            </div>
-            <div class="form-group">
-              <input type="email" placeholder="Email address *" id="email" required>
-            </div>
-            <div class="form-group">
-              <input type="tel" placeholder="Phone number" id="phone">
-            </div>
-            <div class="form-group">
-              <select id="interest" required>
-                <option value="">Select asset type *</option>
-                <option value="diamond">Diamond / jewellery</option>
-                <option value="gold">Gold (bars, coins, scrap)</option>
-                <option value="car-pawn">Pawn my car & keep driving</option>
-                <option value="other">Watches / luxury items</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <textarea rows="3" placeholder="Describe your asset or vehicle (make, model, year, condition, etc.)" id="message"></textarea>
-            </div>
-            <button type="submit" class="btn-submit">Submit confidential enquiry</button>
-            <p style="font-size: 0.7rem; margin-top: 14px; text-align:center;">Your information is used only to respond to your enquiry. No obligation quote.</p>
-          </form>
-          <div id="formFeedback" style="margin-top: 14px; font-weight: 500; text-align:center;"></div>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <h3 style="color:#E5C38B;">MDG Dealer</h3>
-          <p style="font-size:0.9rem;">Midrand’s specialist for diamond, gold & car pawn solutions. Professional, transparent, client-focused.</p>
-        </div>
-        <div>
-          <h4 style="color:#DDCFB0;">Explore</h4>
-          <p><a href="#">Home</a></p>
-          <p><a href="#services">Services</a></p>
-          <p><a href="#gallery">Gallery</a></p>
-          <p><a href="#howitworks">Process</a></p>
-          <p><a href="#contact">Contact</a></p>
-        </div>
-        <div>
-          <h4 style="color:#DDCFB0;">Pawn & Drive™</h4>
-          <p style="font-size:0.85rem;">✔️ Keep your car during loan term</p>
-          <p style="font-size:0.85rem;">✔️ Simple interest, no early settlement fee*</p>
-          <p style="font-size:0.85rem;">✔️ Asset protection & privacy</p>
-          <p style="font-size:0.7rem; margin-top:8px;">*Terms and conditions apply, subject to agreement.</p>
-        </div>
-      </div>
-      <div class="footer-copyright">
-        © 2025 Midrand Diamond & Gold Dealer — “Pawn your car & still drive it” is a service offering. All information is representative; actual terms provided upon consultation.
-      </div>
-    </div>
-  </footer>
+</footer>
 
-  <script>
-    // Form handling with validation
-    const form = document.getElementById('inquiryForm');
-    const feedbackDiv = document.getElementById('formFeedback');
-    
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('fullName').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const interest = document.getElementById('interest').value;
-      
-      if(!name || !email || !interest) {
-        feedbackDiv.innerHTML = '<span style="color:#C05A3B;">⚠️ Please fill in all required fields (name, email, asset type).</span>';
-        return;
-      }
-      if(!email.includes('@') || !email.includes('.')) {
-        feedbackDiv.innerHTML = '<span style="color:#C05A3B;">⚠️ Please enter a valid email address.</span>';
-        return;
-      }
-      
-      feedbackDiv.innerHTML = '<span style="color:#2C6E4F;">✓ Enquiry received. A Midrand specialist will contact you regarding your diamond, gold, or car pawn request.</span>';
-      form.reset();
-      setTimeout(() => {
-        feedbackDiv.innerHTML = '';
-      }, 6000);
-    });
-
-    // Smooth scroll for all anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if(href === "#" || href === "") return;
-        const target = document.querySelector(href);
-        if(target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-  </script>
 </body>
 </html>
